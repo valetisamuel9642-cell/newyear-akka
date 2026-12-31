@@ -7,7 +7,17 @@
 <style>
 :root{--gold:#ffd875;--pink:#ff8bd1}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;overflow:hidden;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 110%,#34206b 0,#100c2c 48%,#050515 100%);display:grid;place-items:center}
+body{
+  margin:0;
+  min-height:100vh;
+  overflow-x:hidden;
+  overflow-y:auto;
+  color:#fff;
+  font-family:Georgia,"Times New Roman",serif;
+  background:radial-gradient(ellipse at 50% 110%,#34206b 0,#100c2c 48%,#050515 100%);
+  display:grid;
+  place-items:center;
+}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
 .glow{position:fixed;width:70vw;height:70vw;max-width:700px;max-height:700px;border-radius:50%;background:#7b39ff;filter:blur(130px);opacity:.16;z-index:0}
 main{z-index:1;text-align:center;width:min(92vw,760px);padding:30px 20px;animation:appear 1.6s ease both}
@@ -35,7 +45,9 @@ button:hover{background:#f9d77b22;transform:translateY(-2px)}
   <div><button id="celebrate">Celebrate ✨</button><button id="music">▶ Play music</button></div>
   <div class="hint">Turn up your volume and make a wish…</div>
 </main>
-<audio id="bgMusic" loop preload="auto"><source src="background-music.wav" type="audio/wav"></audio>
+<audio id="bgMusic" loop preload="auto">
+  <source src="background-music%20(3).wav" type="audio/wav">
+</audio>
 <script>
 const starCanvas=document.getElementById('stars'), sc=starCanvas.getContext('2d');
 const fwCanvas=document.getElementById('fireworks'), fc=fwCanvas.getContext('2d');
