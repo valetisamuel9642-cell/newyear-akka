@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ✨</title>
+<style>
+:root{--gold:#ffd875;--pink:#ff8bd1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;color:#fff;font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 110%,#34206b 0,#100c2c 48%,#050515 100%);display:grid;place-items:center}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.glow{position:fixed;width:70vw;height:70vw;max-width:700px;max-height:700px;border-radius:50%;background:#7b39ff;filter:blur(130px);opacity:.16;z-index:0}
+main{z-index:1;text-align:center;width:min(92vw,760px);padding:30px 20px;animation:appear 1.6s ease both}
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;font:12px Arial,sans-serif;color:#cbbcff}
+h1{font-size:clamp(3rem,10vw,6.5rem);line-height:.95;margin:18px 0;color:var(--gold);text-shadow:0 0 24px #ffbd5b88,0 4px 30px #a04dff66}
+.year{font-size:clamp(1.4rem,4vw,2.2rem);letter-spacing:.45em;color:#fff}
+.message{font-size:clamp(1.1rem,3vw,1.5rem);line-height:1.7;color:#e8dcff;max-width:580px;margin:25px auto}
+.signature{color:var(--gold);font-style:italic;font-size:1.15rem}
+button{border:1px solid #e9c56b;background:#ffffff10;color:#ffe8a6;border-radius:30px;padding:13px 23px;font-size:14px;letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px);margin:10px;transition:.25s}
+button:hover{background:#f9d77b22;transform:translateY(-2px)}
+.hint{font:11px Arial,sans-serif;color:#a99acb;margin-top:15px}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:2}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-height:600px){main{padding:10px}h1{margin:10px}.message{margin:12px auto}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="glow"></div><canvas id="fireworks"></canvas>
+<main>
+  <div class="eyebrow">A fresh beginning • A beautiful journey</div>
+  <h1>Happy New Year</h1>
+  <div class="year">2 0 2 7</div>
+  <p class="message">May this new year bring you endless happiness, bright opportunities, beautiful memories and the courage to follow every dream.</p>
+  <div class="signature">Wishing you love, peace &amp; success ✨</div>
+  <div><button id="celebrate">Celebrate ✨</button><button id="music">▶ Play music</button></div>
+  <div class="hint">Turn up your volume and make a wish…</div>
+</main>
+<audio id="bgMusic" loop preload="auto"><source src="background-music.wav" type="audio/wav"></audio>
+<script>
+const starCanvas=document.getElementById('stars'), sc=starCanvas.getContext('2d');
+const fwCanvas=document.getElementById('fireworks'), fc=fwCanvas.getContext('2d');
+let stars=[], sparks=[];
+function resize(){starCanvas.width=fwCanvas.width=innerWidth;starCanvas.height=fwCanvas.height=innerHeight;stars=Array.from({length:170},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,a:Math.random(),s:Math.random()*.018+.004}));}
+function starLoop(){sc.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.s;if(s.a>1||s.a<0)s.s*=-1;sc.globalAlpha=.25+Math.abs(Math.sin(s.a))*0.75;sc.fillStyle='#fff';sc.beginPath();sc.arc(s.x,s.y,s.r,0,Math.PI*2);sc.fill()}sc.globalAlpha=1;requestAnimationFrame(starLoop)}
+function burst(x=Math.random()*innerWidth,y=Math.random()*innerHeight*.65){const colors=['#ffd875','#ff8bd1','#9f8cff','#fff4c4','#79e7ff'];for(let i=0;i<75;i++){let a=Math.random()*Math.PI*2,v=Math.random()*4+1;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,color:colors[Math.floor(Math.random()*colors.length)],r:Math.random()*2+1})}}
+function fireLoop(){fc.clearRect(0,0,innerWidth,innerHeight);sparks=sparks.filter(p=>p.life>0);for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.life-=.012;fc.globalAlpha=p.life;fc.fillStyle=p.color;fc.beginPath();fc.arc(p.x,p.y,p.r,0,Math.PI*2);fc.fill()}fc.globalAlpha=1;requestAnimationFrame(fireLoop)}
+document.getElementById('celebrate').onclick=()=>{for(let i=0;i<4;i++)setTimeout(()=>burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.18+Math.random()*.45)),i*300)};
+const audio=document.getElementById('bgMusic'), musicBtn=document.getElementById('music');
+musicBtn.onclick=async()=>{if(audio.paused){try{await audio.play();musicBtn.textContent='Ⅱ Pause music'}catch(e){alert('Please check that background-music.wav is in the same folder as index.html.')}}else{audio.pause();musicBtn.textContent='▶ Play music'}};
+resize();addEventListener('resize',resize);starLoop();fireLoop();setInterval(()=>burst(),4500);
+</script>
+</body></html>
